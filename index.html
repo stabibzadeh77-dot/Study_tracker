@@ -6029,6 +6029,99 @@
     }
   }
 
+
+  /* =========================================================
+     V3.7: FULL AUTOMATIC TWO-WAY CLOUD SYNC MASTER SWITCH & CONTROLS
+     ========================================================= */
+  .cloud-master-card {
+    padding: 12px 14px;
+    border-radius: 13px;
+    border: 1.5px solid rgba(31, 122, 97, 0.42);
+    border-right: 5px solid var(--sage);
+    background: linear-gradient(135deg, var(--sage-light) 0%, var(--surface-soft) 74%);
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .cloud-master-card.is-paused {
+    border-color: rgba(184, 123, 31, 0.42);
+    border-right-color: var(--amber);
+    background: linear-gradient(135deg, var(--amber-light) 0%, var(--surface-soft) 74%);
+  }
+  .cloud-master-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .cloud-toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 99px;
+    border: 1.5px solid var(--sage);
+    background: var(--sage);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(31, 122, 97, 0.24);
+    transition: all 0.16s;
+  }
+  .cloud-toggle-pill.is-off {
+    background: var(--surface-solid);
+    color: var(--amber);
+    border-color: var(--amber);
+    box-shadow: none;
+  }
+  .cloud-subopts-box {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border-strong);
+    transition: opacity 0.2s;
+  }
+  .cloud-subopts-box.is-disabled {
+    opacity: 0.48;
+  }
+  .cloud-timing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .cloud-timing-cell {
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 9px;
+    font-size: 11.4px;
+    font-weight: 700;
+  }
+  .cloud-timing-cell select {
+    margin-top: 4px;
+    padding: 4px 7px;
+    font-size: 11.6px;
+  }
+  .icon-btn.auto-cloud-on {
+    background: var(--sage-light);
+    color: var(--sage);
+    border-color: rgba(31, 122, 97, 0.42);
+  }
+  .icon-btn.auto-cloud-off {
+    background: var(--amber-light);
+    color: var(--amber);
+    border-color: rgba(184, 123, 31, 0.42);
+  }
+  @media (max-width: 640px) {
+    .cloud-timing-grid { grid-template-columns: 1fr; }
+  }
+
 </style>
 </head>
 <body>
@@ -6050,7 +6143,7 @@
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="brand-box">
-      <h2 class="brand-title"><span class="brand-crest" id="brandCrestIcon">🩺</span><span id="brandTitleText">داشبورد کنکور تخصص جراحی</span><span class="v2-version-badge">v3.6</span><button type="button" class="mobile-drawer-close" onclick="closeMobileDrawer()">✕</button></h2>
+      <h2 class="brand-title"><span class="brand-crest" id="brandCrestIcon">🩺</span><span id="brandTitleText">داشبورد کنکور تخصص جراحی</span><span class="v2-version-badge">v3.7</span><button type="button" class="mobile-drawer-close" onclick="closeMobileDrawer()">✕</button></h2>
       <p class="brand-sub" id="brandSubText">برنامه هوشمند تا ۱۶ بهمن • حافظه مجزا برای هر رشته</p>
       <div class="track-switcher-box" title="سوییچ فوری بین برنامه کنکور جراحی و رادیولوژی بدون از بین رفتن اطلاعات">
         <button type="button" class="track-sw-btn active surg" id="trackBtnSurgery" onclick="switchSpecialtyTrack('surgery')">🩺 کنکور جراحی</button>
@@ -6182,6 +6275,8 @@
         <div class="tb-pop-sec-title"><span>☁️ همگام‌سازی، موبایل و بکاپ</span></div>
         <div class="tb-pop-grid">
           <button class="icon-btn" id="cloudSyncTopBtn" onclick="closeTopbarPopovers(); openCloudSyncModal()">☁️ اتصال دیوایس</button>
+          <button class="icon-btn auto-cloud-on" id="cloudAutoMasterTopBtn" onclick="toggleCloudAutoMaster()">🔄 خودکار ابر: فعال</button>
+          <button class="icon-btn" onclick="closeTopbarPopovers(); runFullTwoWaySyncNow(false)">⚡ همگام‌سازی الان</button>
           <button class="icon-btn pocket-btn" onclick="closeTopbarPopovers(); openPocketExportModal()">📱 نسخه جیبی</button>
           <button class="icon-btn" onclick="closeTopbarPopovers(); exportBackup()">💾 دانلود بکاپ</button>
           <button class="icon-btn" onclick="closeTopbarPopovers(); openPwaInstallGuideModal()">📲 نصب اپ</button>
@@ -7791,6 +7886,38 @@ Front | Back | Category
           <p style="font-size:12.8px; color:var(--text-muted); margin-top:-6px; line-height:1.8;">
             تمام اطلاعات شما (زمان‌ها، تیک‌ها، درصدهای آزمون، رضایت، پیام فردا و یادداشت‌ها) با همان کلید حافظه نسخه قبلی ذخیره می‌شود و در IndexedDB نیز نسخه پشتیبان داخلی نگه می‌دارد.
           </p>
+          <div class="cloud-master-card" id="settingsCloudAutoBox" style="margin-top:10px;">
+            <div class="cloud-master-head">
+              <div>
+                <strong style="font-size:13px; color:var(--navy);">🔄 همگام‌سازی خودکار ابری (بکاپ خودکار + بارگذاری خودکار جدیدترین تغییرات)</strong>
+                <div id="settingsCloudAutoStatus" style="font-size:11.6px; color:var(--text-muted); margin-top:2px;">وضعیت در حال بررسی...</div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="cloud-toggle-pill" id="settingsCloudAutoMasterBtn" onclick="toggleCloudAutoMaster()">🟢 خودکار: روشن</button>
+                <button type="button" class="icon-btn primary" style="padding:6px 11px; font-size:11.8px;" onclick="runFullTwoWaySyncNow(false)">🔄 همگام‌سازی الان</button>
+              </div>
+            </div>
+            <div class="cloud-timing-grid" id="settingsCloudTimingGrid">
+              <div class="cloud-timing-cell">
+                <span>⬆️ سرعت ارسال خودکار پس از هر تغییر:</span>
+                <select id="setCloudPushDelaySel" class="input-field" onchange="setCloudAutoPushDelaySec(this.value)">
+                  <option value="5">فوری (۵ ثانیه پس از تغییر)</option>
+                  <option value="8" selected>سریع و بهینه (۸ ثانیه — پیشنهادی)</option>
+                  <option value="20">متعادل (۲۰ ثانیه)</option>
+                  <option value="45">کم‌مصرف (۴۵ ثانیه)</option>
+                </select>
+              </div>
+              <div class="cloud-timing-cell">
+                <span>⬇️ بررسی و لود خودکار از ابر (در پس‌زمینه):</span>
+                <select id="setCloudPullIntervalSel" class="input-field" onchange="setCloudAutoPullIntervalMins(this.value)">
+                  <option value="1">هر ۱ دقیقه + هنگام باز شدن و برگشت به اپ</option>
+                  <option value="2" selected>هر ۲ دقیقه + هنگام باز شدن و برگشت به اپ</option>
+                  <option value="5">هر ۵ دقیقه + هنگام باز شدن و برگشت به اپ</option>
+                  <option value="0">فقط هنگام باز شدن و برگشت به اپ (بدون تایمر)</option>
+                </select>
+              </div>
+            </div>
+          </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
             <button class="icon-btn primary" onclick="openCloudSyncModal()">☁️ همگام‌سازی ابری و اتصال دیوایس‌ها</button>
             <button class="icon-btn pocket-btn" onclick="openPocketExportModal()">📱 ساخت نسخه جیبی موبایل (HTML)</button>
@@ -8702,24 +8829,61 @@ Front | Back | Category
       </div>
     </div>
 
-    <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px;">
-      <label style="font-size:12.2px; font-weight:700; display:flex; align-items:center; gap:7px; cursor:pointer;">
-        <input type="checkbox" id="cloudAutoSyncChk" style="width:16px; height:16px; accent-color:var(--sage);" onchange="saveCloudConfigFields()">
-        بکاپ ابری خودکار هر وقت آنلاین شدم یا تغییری ثبت کردم
-      </label>
-      <label style="font-size:12.2px; font-weight:700; display:flex; align-items:center; gap:7px; cursor:pointer;">
-        <input type="checkbox" id="cloudAutoPullChk" checked style="width:16px; height:16px; accent-color:var(--navy);" onchange="saveCloudConfigFields()">
-        دریافت و ادغام خودکار آخرین بکاپ ابری هنگام باز شدن اپ (همگام‌سازی بی‌دردسر بین مک، آیپد و آیفون)
-      </label>
-      <label style="font-size:12.2px; font-weight:700; display:flex; align-items:center; gap:7px; cursor:pointer;">
-        <input type="checkbox" id="cloudSyncAiChk" checked style="width:16px; height:16px; accent-color:var(--indigo);" onchange="saveCloudConfigFields()">
-        همگام‌سازی منابع متنی نوت‌بوک، لینک‌های NotebookLM و تنظیمات مدل‌های جمنای در بکاپ گوگل/ابری
-      </label>
+    <!-- V3.7 MASTER AUTO TWO-WAY CLOUD SYNC PANEL -->
+    <div class="cloud-master-card" id="cloudModalMasterCard">
+      <div class="cloud-master-head">
+        <div>
+          <strong style="font-size:13px; color:var(--navy);">🔄 همگام‌سازی خودکار دوطرفه (بکاپ خودکار + لود خودکار جدیدترین تغییرات)</strong>
+          <div id="cloudMasterSubHint" style="font-size:11.3px; color:var(--text-muted); margin-top:2px;">هر تغییری خودکار روی ابر ذخیره می‌شود و هنگام باز شدن یا برگشت به اپ، جدیدترین تغییرات دیوایس دیگر خودکار لود می‌شود.</div>
+        </div>
+        <button type="button" class="cloud-toggle-pill" id="cloudModalAutoMasterBtn" onclick="toggleCloudAutoMaster()">🟢 اتوماتیک: روشن</button>
+      </div>
+
+      <div class="cloud-subopts-box" id="cloudAutoSuboptsBox">
+        <label style="font-size:12px; font-weight:700; display:flex; align-items:center; gap:7px; cursor:pointer;">
+          <input type="checkbox" id="cloudAutoSyncChk" checked style="width:16px; height:16px; accent-color:var(--sage);" onchange="saveCloudConfigFields()">
+          ⬆️ ارسال خودکار بکاپ به ابر پس از هر تغییر و هنگام قفل صفحه / بستن تب
+        </label>
+        <label style="font-size:12px; font-weight:700; display:flex; align-items:center; gap:7px; cursor:pointer;">
+          <input type="checkbox" id="cloudAutoPullChk" checked style="width:16px; height:16px; accent-color:var(--navy);" onchange="saveCloudConfigFields()">
+          ⬇️ دریافت و بارگذاری خودکار جدیدترین تغییرات هنگام باز شدن اپ و برگشت به تب
+        </label>
+        <label style="font-size:12px; font-weight:700; display:flex; align-items:center; gap:7px; cursor:pointer;">
+          <input type="checkbox" id="cloudPullBeforePushChk" checked style="width:16px; height:16px; accent-color:var(--sage);" onchange="saveCloudConfigFields()">
+          🛡️ ادغام هوشمند قبل از ارسال (اگر دیوایس دیگر تغییر جدیدتری داشت، اول ادغام شود بعد ارسال)
+        </label>
+        <label style="font-size:12px; font-weight:700; display:flex; align-items:center; gap:7px; cursor:pointer;">
+          <input type="checkbox" id="cloudSyncAiChk" checked style="width:16px; height:16px; accent-color:var(--indigo);" onchange="saveCloudConfigFields()">
+          ✨ همگام‌سازی منابع نوت‌بوک، لینک‌های NotebookLM و تنظیمات جمنای
+        </label>
+
+        <div class="cloud-timing-grid">
+          <div class="cloud-timing-cell">
+            <span>⏱ تاخیر ارسال خودکار پس از تغییر:</span>
+            <select id="cloudPushDelaySel" class="input-field" onchange="setCloudAutoPushDelaySec(this.value)">
+              <option value="5">فوری (۵ ثانیه)</option>
+              <option value="8" selected>سریع (۸ ثانیه — پیشنهادی)</option>
+              <option value="20">متعادل (۲۰ ثانیه)</option>
+              <option value="45">کم‌مصرف (۴۵ ثانیه)</option>
+            </select>
+          </div>
+          <div class="cloud-timing-cell">
+            <span>🔄 بررسی دوره‌ای تغییرات جدید از ابر:</span>
+            <select id="cloudPullIntervalSel" class="input-field" onchange="setCloudAutoPullIntervalMins(this.value)">
+              <option value="1">هر ۱ دقیقه</option>
+              <option value="2" selected>هر ۲ دقیقه (پیشنهادی)</option>
+              <option value="5">هر ۵ دقیقه</option>
+              <option value="0">فقط هنگام باز شدن و برگشت به اپ</option>
+            </select>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-      <button type="button" class="icon-btn primary" onclick="pushCloudBackupNow(false)">⬆️ ارسال بکاپ به ابر (الان)</button>
-      <button type="button" class="icon-btn amber" onclick="inspectCloudBackupNow()">🔍 مشاهده آخرین بکاپ ابری</button>
+      <button type="button" class="icon-btn sage" onclick="runFullTwoWaySyncNow(false)">🔄 همگام‌سازی دوطرفه الان</button>
+      <button type="button" class="icon-btn primary" onclick="pushCloudBackupNow(false)">⬆️ ارسال بکاپ الان</button>
+      <button type="button" class="icon-btn amber" onclick="inspectCloudBackupNow()">🔍 مشاهده آخرین بکاپ</button>
       <button type="button" class="icon-btn" onclick="findAndReconnectExistingGithubGist()" title="اگر توکن گیت‌هاب داری ولی Gist ID پاک شده، خودکار مخزن قبلی را پیدا و متصل می‌کند">🔎 اتصال خودکار به Gist قبلی</button>
       <button type="button" class="icon-btn" onclick="syncLocalCloudFolderFile('save')" title="ذخیره مستقیم روی یک فایل ثابت در پوشه Dropbox یا iCloud Drive">📂 ذخیره در پوشه Dropbox/iCloud</button>
     </div>
@@ -20767,7 +20931,9 @@ function buildDualTrackCloudBundle() {
 }
 
 function pushCloudBackupNow(isSilentAuto) {
-  saveCloudConfigFields();
+  if (!isSilentAuto && document.getElementById("cloudSyncModal") && document.getElementById("cloudSyncModal").classList.contains("open")) {
+    saveCloudConfigFields();
+  }
   if (!isCloudConfigured()) {
     if (!isSilentAuto) showToast("اول توکن سرویس ابری را وارد کن یا کد اتصال دیوایس را Paste کن.");
     return;
@@ -21230,6 +21396,7 @@ function generateAndDownloadPocketMobile() {
     diffTables: state.diffTables || [],
     vocabBank: state.vocabBank || [],
     backlog: (state.backlog || []).filter(function(b) { return !b.done; }),
+    autoSync: Boolean(cloudSyncConfig.autoMaster !== false),
     cloud: includeCloud ? { provider: cloudSyncConfig.provider, token: cloudSyncConfig.token, remoteId: cloudSyncConfig.remoteId, customUrl: cloudSyncConfig.customUrl } : null
   };
 
@@ -21270,7 +21437,7 @@ function generateAndDownloadPocketMobile() {
     'var PK_STORE="vet_pocket_mobile_v2_data";',
     'var PDATA=' + safeJson + ';',
     'try{var saved=localStorage.getItem(PK_STORE);if(saved){var sp=JSON.parse(saved);if(sp&&sp.exportedAt===PDATA.exportedAt)PDATA=sp;}}catch(e){}',
-    'function savePk(){try{localStorage.setItem(PK_STORE,JSON.stringify(PDATA));}catch(e){}}',
+    'function savePk(skipAuto){try{localStorage.setItem(PK_STORE,JSON.stringify(PDATA));}catch(e){}if(!skipAuto)schedPkAutoPush();}',
     'function toast(m){var t=document.getElementById("pToast");t.textContent=m;t.style.display="block";clearTimeout(window._pt);window._pt=setTimeout(function(){t.style.display="none";},2600);}',
     'function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}',
     'var curTab="errors",gIdx=0,gRev=false,eIdx=0,eRev=false,vIdx=0,vRev=false;',
@@ -21291,7 +21458,7 @@ function generateAndDownloadPocketMobile() {
     '}else if(curTab==="vocab"){var arr=PDATA.vocabBank||[];var h="";if(arr.length){var it=arr[vIdx%arr.length];h+=\'<div class="card"><div class="fc" onclick="vRev=!vRev;render()"><div style="font-size:24px;font-weight:800;direction:ltr;">\'+esc(it.word)+\'</div><button class="btn" style="flex:0;padding:6px 14px;" onclick="event.stopPropagation();speakW(PDATA.vocabBank[vIdx%PDATA.vocabBank.length].word)">🔊 تلفظ</button>\'+(vRev?\'<div class="ans" style="text-align:center;">\'+esc(it.meaning)+\'</div>\':\'<div style="font-size:12px;color:var(--muted);">لمس برای دیدن معنی 👆</div>\')+\'</div><div class="row"><button class="btn" onclick="vIdx=(vIdx-1+PDATA.vocabBank.length)%PDATA.vocabBank.length;vRev=false;render()">→ قبلی</button><button class="btn pri" onclick="vIdx=(vIdx+1)%PDATA.vocabBank.length;vRev=false;render()">بعدی ←</button></div></div>\';}',
       'h+=\'<div class="card"><strong>+ افزودن لغت جدید در مسیر</strong><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;"><input id="pkVW" style="direction:ltr;" placeholder="English word"><input id="pkVM" placeholder="معنی فارسی"><button class="btn pri" onclick="addQuickVocab()">+ ذخیره لغت</button></div></div>\';m.innerHTML=h;',
     '}else if(curTab==="today"){var td=PDATA.today||{blocks:[]};var h=\'<div class="card"><strong>📅 روز \'+td.day+\' (\'+esc(td.date)+\' • \'+esc(td.weekday)+\')</strong><div style="margin-top:10px;">\'+td.blocks.map(function(b){return\'<div style="padding:8px 10px;border-radius:10px;border:1px solid var(--bdr);margin-bottom:7px;"><strong>\'+(b.done?"✅ ":"⬜ ")+esc(b.subject)+\'</strong><div style="font-size:11px;color:var(--muted);">\'+esc(b.label)+\' • \'+esc(b.time)+\'</div></div>\';}).join("")+\'</div></div>\';if((PDATA.backlog||[]).length){h+=\'<div class="card"><strong>📥 صندوق جبران</strong>\'+PDATA.backlog.map(function(x){return\'<div style="padding:6px 0;border-bottom:1px dashed var(--bdr);font-size:12.5px;"><strong>\'+esc(x.subject)+\':</strong> \'+esc(x.text)+\'</div>\';}).join("")+\'</div>\';}m.innerHTML=h;',
-    '}else{var conn=Boolean(PDATA.cloud&&PDATA.cloud.token);m.innerHTML=\'<div class="card"><strong>☁️ همگام‌سازی آنلاین دوطرفه با لپ‌تاپ</strong><p style="font-size:12.5px;color:var(--muted);">\'+(conn?"🟢 این نسخه جیبی به فضای ابری متصل است. هر وقت آنلاین شدی می‌توانی آخرین بکاپ مک را دریافت کنی یا مرورهای لایتنر و لغات جدیدت را به ابر بفرستی!":"کد اتصال VETSYNC2:... را از داشبورد اصلی کپی و اینجا Paste کن.")+\'</p>\'+(conn?\'<div class="row" style="margin-bottom:10px;"><button class="btn pri" onclick="pullCloud()">⬇️ دریافت از ابر</button><button class="btn sage" onclick="pushPocketBackToCloud()">⬆️ ارسال تغییرات به ابر</button></div>\':"")+\'<div class="row" style="margin-bottom:8px;"><input id="pkPairInp" style="flex:1;direction:ltr;" placeholder="VETSYNC2:..."><button class="btn" style="flex:0;min-width:74px;" onclick="pkPastePair()">📋 پیست</button></div><button class="btn" style="width:100%;" onclick="connectPair()">🔗 ثبت / تغییر کد اتصال دیوایس</button></div>\';}',
+    '}else{var conn=Boolean(PDATA.cloud&&PDATA.cloud.token);m.innerHTML=\'<div class="card"><strong>☁️ همگام‌سازی آنلاین دوطرفه با لپ‌تاپ</strong><p style="font-size:12.5px;color:var(--muted);">\'+(conn?"🟢 این نسخه جیبی به فضای ابری متصل است. هر وقت آنلاین شدی می‌توانی آخرین بکاپ مک را دریافت کنی یا مرورهای لایتنر و لغات جدیدت را به ابر بفرستی!":"کد اتصال VETSYNC2:... را از داشبورد اصلی کپی و اینجا Paste کن.")+\'</p>\'+(conn?\'<div class="row" style="margin-bottom:8px;"><button class="btn \'+(pkAutoSync?"sage":"amb")+\'" onclick="togglePkAuto()">\'+(pkAutoSync?"🟢 همگام‌سازی خودکار: روشن":"⏸ همگام‌سازی خودکار: خاموش")+\'</button></div><div class="row" style="margin-bottom:10px;"><button class="btn pri" onclick="pullCloud(false)">⬇️ دریافت از ابر</button><button class="btn sage" onclick="pushPocketBackToCloud(false)">⬆️ ارسال تغییرات به ابر</button></div>\':"")+\'<div class="row" style="margin-bottom:8px;"><input id="pkPairInp" style="flex:1;direction:ltr;" placeholder="VETSYNC2:..."><button class="btn" style="flex:0;min-width:74px;" onclick="pkPastePair()">📋 پیست</button></div><button class="btn" style="width:100%;" onclick="connectPair()">🔗 ثبت / تغییر کد اتصال دیوایس</button></div>\';}',
     '}render();</' + 'script></body></html>'
   ];
   var pocketHtml = pkLines.join("\n");
@@ -23454,7 +23621,9 @@ function findAndReconnectExistingGithubGist() {
 /* Override pushCloudBackupNow so if GitHub remoteId is empty, it FIRST searches for existing Gist! */
 var _origPushCloudBackupNow = pushCloudBackupNow;
 pushCloudBackupNow = function(isSilentAuto) {
-  saveCloudConfigFields();
+  if (!isSilentAuto && document.getElementById("cloudSyncModal") && document.getElementById("cloudSyncModal").classList.contains("open")) {
+    saveCloudConfigFields();
+  }
   if (cloudSyncConfig.provider === "gist" && cloudSyncConfig.token && !cloudSyncConfig.remoteId && navigator.onLine) {
     findExistingGithubGistPromise(cloudSyncConfig.token).then(function(foundId) {
       if (foundId) {
@@ -25003,7 +25172,9 @@ function fetchBundleFromGoogleDriveOAuthPromise() {
 /* Override pushCloudBackupNow & fetchCloudBundlePromise to support google_script & google_drive FIRST! */
 var _prevPushCloudV25 = pushCloudBackupNow;
 pushCloudBackupNow = function(isSilentAuto) {
-  saveCloudConfigFields();
+  if (!isSilentAuto && document.getElementById("cloudSyncModal") && document.getElementById("cloudSyncModal").classList.contains("open")) {
+    saveCloudConfigFields();
+  }
   var prov = cloudSyncConfig.provider;
   if (prov !== "google_script" && prov !== "google_drive") {
     _prevPushCloudV25(isSilentAuto);
@@ -25201,11 +25372,11 @@ downloadPersonalConnectedHtml = function() {
     var blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "vet_study_tracker_v3.6_personal_connected.html";
+    a.download = "vet_study_tracker_v3.7_personal_connected.html";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    showToast("🔒 نسخه شخصی v3.6 با اتصال دائمی گوگل و جمنای دانلود شد ✓");
+    showToast("🔒 نسخه شخصی v3.7 با اتصال دائمی گوگل و جمنای دانلود شد ✓");
   } catch (e) {
     showToast("خطا در ساخت فایل شخصی: " + (e && e.message ? e.message : ""));
   }
@@ -33394,7 +33565,11 @@ generateAndDownloadPocketMobile = function() {
     'function hms(sec){sec=Math.max(0,Math.floor(sec||0));var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;return toFa((h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s);}',
     'function toast(m){var t=document.getElementById("pToast");t.textContent=m;t.style.display="block";clearTimeout(window._pt);window._pt=setTimeout(function(){t.style.display="none";},2600);}',
     'function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}',
-    'var curTab="today",gIdx=0,gRev=false,eIdx=0,eRev=false,lIdx=0,lRev=false,lMode="fc",bIdx=0,bRev=false,runKey=null,runAt=0;',
+    'var curTab="today",gIdx=0,gRev=false,eIdx=0,eRev=false,lIdx=0,lRev=false,lMode="fc",bIdx=0,bRev=false,runKey=null,runAt=0,pkAutoSync=(PDATA.autoSync!==false),pkPushTmr=null,pkLastPull=0;',
+    'function togglePkAuto(){pkAutoSync=!pkAutoSync;PDATA.autoSync=pkAutoSync;savePk();render();toast(pkAutoSync?"🟢 همگام‌سازی خودکار روشن شد":"⏸ همگام‌سازی خودکار خاموش شد");if(pkAutoSync&&PDATA.cloud)pullCloud(true);}',
+    'function schedPkAutoPush(){if(!pkAutoSync||!PDATA.cloud||!navigator.onLine)return;clearTimeout(pkPushTmr);pkPushTmr=setTimeout(function(){pushPocketBackToCloud(true);},5000);}',
+    'document.addEventListener("visibilitychange",function(){if(!pkAutoSync||!PDATA.cloud||!navigator.onLine)return;if(document.visibilityState==="hidden"){clearTimeout(pkPushTmr);pushPocketBackToCloud(true);}else if(Date.now()-pkLastPull>15000){pullCloud(true);}});',
+    'setTimeout(function(){if(pkAutoSync&&PDATA.cloud&&navigator.onLine)pullCloud(true);},900);',
     'function getLiveSec(b){return (b.sec||0)+(runKey===b.key?Math.max(0,Math.floor((Date.now()-runAt)/1000)):0);}',
     'function stopRun(){if(!runKey)return;var bs=(PDATA.today&&PDATA.today.blocks)||[];for(var i=0;i<bs.length;i++){if(bs[i].key===runKey){bs[i].sec=getLiveSec(bs[i]);break;}}runKey=null;runAt=0;savePk();}',
     'function toggleRun(k){if(runKey===k){stopRun();render();return;}stopRun();runKey=k;runAt=Date.now();render();}',
@@ -33406,9 +33581,9 @@ generateAndDownloadPocketMobile = function() {
     'function rateLangFc(ok){var arr=PDATA.langFlashcards||[];if(!arr.length)return;var it=arr[lIdx%arr.length];it.box=ok?Math.min(4,(it.box||1)+1):1;lRev=false;lIdx=(lIdx+1)%arr.length;savePk();render();toast(ok?"✅ جعبه بالاتر":"↺ مرور مجدد");}',
     'function addQuickVocab(){var we=document.getElementById("pkVW"),me=document.getElementById("pkVM");var w=we?we.value.trim():"",m=me?me.value.trim():"";if(!w||!m)return;PDATA.vocabBank.unshift({id:"pk_"+Date.now(),word:w,meaning:m});PDATA.langFlashcards.unshift({id:"pkf_"+Date.now(),cat:"واژگان GRE",front:w,back:m,box:1});savePk();render();toast("لغت ذخیره شد ✓");}',
     'function connectPair(){var ie=document.getElementById("pkPairInp");var raw=ie?ie.value.trim():"";if(raw.indexOf("VETSYNC2:")!==0){toast("کد اتصال نامعتبر است");return;}try{var d=JSON.parse(decodeURIComponent(escape(atob(raw.slice(9)))));PDATA.cloud={provider:d.p,token:d.t,remoteId:d.r,customUrl:d.u};savePk();render();toast("اتصال ابری ذخیره شد ✓");}catch(e){toast("خطا در کد اتصال");}}',
-    'function fetchRemoteCloud(){var c=PDATA.cloud;if(c.provider==="google_script"){var u=c.customUrl+(c.customUrl.indexOf("?")===-1?"?":"&")+"action=get&token="+encodeURIComponent(c.token||"")+"&t="+Date.now();return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){return d.bundle||d;});}if(c.provider==="gist"){return fetch("https://api.github.com/gists/"+encodeURIComponent(c.remoteId),{headers:{Accept:"application/vnd.github+json",Authorization:"token "+c.token},cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){var f=d.files["vet_tracker_v2_cloud_backup.json"]||d.files[Object.keys(d.files)[0]];return JSON.parse(f.content);});}if(c.provider==="jsonbin"){return fetch("https://api.jsonbin.io/v3/b/"+encodeURIComponent(c.remoteId)+"/latest",{headers:{"X-Master-Key":c.token},cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){return d.record||d;});}return fetch(c.customUrl,{headers:c.token?{Authorization:c.token}:{},cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}',
-    'function pullCloud(){if(!PDATA.cloud||(!PDATA.cloud.token&&!PDATA.cloud.customUrl)){toast("اول کد اتصال دیوایس را وارد کن");return;}toast("در حال دریافت از ابر...");fetchRemoteCloud().then(function(bundle){var st=(PDATA.track==="radiology"?bundle.radiology:bundle.surgery)||bundle.surgery||bundle.radiology;if(!st)throw new Error("empty");PDATA.errorBank=st.errorBank||[];PDATA.goldenNotes=st.goldenNotes||[];PDATA.diffTables=st.diffTables||[];PDATA.vocabBank=st.vocabBank||[];if(st.langAcademy&&st.langAcademy.flashcards)PDATA.langFlashcards=st.langAcademy.flashcards;if(st.blitzCards)PDATA.blitzCards=st.blitzCards;if(st.rewards)PDATA.coins=st.rewards.balance||0;PDATA.backlog=(st.backlog||[]).filter(function(b){return !b.done;});PDATA.exportedAt=bundle.exportedAt||new Date().toISOString();savePk();render();toast("☁️ آخرین اطلاعات از ابر دریافت شد ✓");}).catch(function(){toast("خطا در دریافت از ابر");});}',
-    'function pushPocketBackToCloud(){if(!PDATA.cloud||(!PDATA.cloud.token&&!PDATA.cloud.customUrl)){toast("اول کد اتصال دیوایس را وارد کن");return;}stopRun();toast("در حال ارسال تغییرات موبایل به ابر...");fetchRemoteCloud().then(function(bundle){var tkKey=(PDATA.track==="radiology"&&bundle.radiology)?"radiology":"surgery";var st=bundle[tkKey];if(!st)throw new Error("noTrack");var mergeU=function(a,b,kf){var mp={},out=[];(a||[]).forEach(function(x){var k=kf(x);mp[k]=x;out.push(x);});(b||[]).forEach(function(x){var k=kf(x);if(!mp[k]){mp[k]=x;out.push(x);}else if(x.box&&mp[k].box&&x.box>mp[k].box){mp[k].box=x.box;}});return out;};st.errorBank=mergeU(st.errorBank,PDATA.errorBank,function(x){return x.id||(x.subject+"|"+x.topic);});st.vocabBank=mergeU(st.vocabBank,PDATA.vocabBank,function(x){return (x.word||"").toLowerCase();});if(st.langAcademy&&PDATA.langFlashcards)st.langAcademy.flashcards=mergeU(st.langAcademy.flashcards,PDATA.langFlashcards,function(x){return x.id||(x.front||"").toLowerCase();});if(PDATA.today&&PDATA.today.day&&PDATA.today.blocks){st.records=st.records||{};st.records[PDATA.today.day]=st.records[PDATA.today.day]||{};PDATA.today.blocks.forEach(function(b){var r=st.records[PDATA.today.day][b.key]||{done:false,seconds:0,notes:""};r.done=Boolean(r.done||b.done);r.seconds=Math.max(Number(r.seconds)||0,Number(b.sec)||0);st.records[PDATA.today.day][b.key]=r;});}bundle.syncedAtMs=Date.now();bundle.deviceName="نسخه جیبی iOS";var c=PDATA.cloud,str=JSON.stringify(bundle);if(c.provider==="google_script"){return fetch(c.customUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"save",token:c.token||"",bundle:bundle})});}if(c.provider==="gist"){return fetch("https://api.github.com/gists/"+encodeURIComponent(c.remoteId),{method:"PATCH",headers:{Accept:"application/vnd.github+json",Authorization:"token "+c.token,"Content-Type":"application/json"},body:JSON.stringify({files:{"vet_tracker_v2_cloud_backup.json":{content:str}}})});}if(c.provider==="jsonbin"){return fetch("https://api.jsonbin.io/v3/b/"+encodeURIComponent(c.remoteId),{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":c.token},body:str});}var h={"Content-Type":"application/json"};if(c.token)h.Authorization=c.token;return fetch(c.customUrl,{method:"PUT",headers:h,body:str});}).then(function(res){if(!res.ok)throw new Error(res.status);toast("⬆️ تایم‌ها، لایتنر و لغات موبایل به ابر ارسال شد ✓");}).catch(function(){toast("خطا در ارسال به ابر");});}',
+    'function fetchRemoteCloud(){var c=PDATA.cloud;if(c.provider==="google_script"){var u=c.customUrl+(c.customUrl.indexOf("?")===-1?"?":"&")+"action=load&secret="+encodeURIComponent(c.token||"")+"&_t="+Date.now();return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){return d.data||d.bundle||d;});}if(c.provider==="gist"){return fetch("https://api.github.com/gists/"+encodeURIComponent(c.remoteId),{headers:{Accept:"application/vnd.github+json",Authorization:"token "+c.token},cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){var f=d.files["vet_tracker_v2_cloud_backup.json"]||d.files[Object.keys(d.files)[0]];return JSON.parse(f.content);});}if(c.provider==="jsonbin"){return fetch("https://api.jsonbin.io/v3/b/"+encodeURIComponent(c.remoteId)+"/latest",{headers:{"X-Master-Key":c.token},cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){return d.record||d;});}return fetch(c.customUrl,{headers:c.token?{Authorization:c.token}:{},cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}',
+    'function pullCloud(silent){if(!PDATA.cloud||(!PDATA.cloud.token&&!PDATA.cloud.customUrl)){if(!silent)toast("اول کد اتصال دیوایس را وارد کن");return;}pkLastPull=Date.now();if(!silent)toast("در حال دریافت از ابر...");fetchRemoteCloud().then(function(bundle){var st=(PDATA.track==="radiology"?bundle.radiology:bundle.surgery)||bundle.surgery||bundle.radiology;if(!st)throw new Error("empty");PDATA.errorBank=st.errorBank||[];PDATA.goldenNotes=st.goldenNotes||[];PDATA.diffTables=st.diffTables||[];PDATA.vocabBank=st.vocabBank||[];if(st.langAcademy&&st.langAcademy.flashcards)PDATA.langFlashcards=st.langAcademy.flashcards;if(st.blitzCards)PDATA.blitzCards=st.blitzCards;if(st.rewards)PDATA.coins=st.rewards.balance||0;PDATA.backlog=(st.backlog||[]).filter(function(b){return !b.done;});PDATA.exportedAt=bundle.exportedAt||new Date().toISOString();savePk(true);render();if(!silent)toast("☁️ آخرین اطلاعات از ابر دریافت شد ✓");}).catch(function(){if(!silent)toast("خطا در دریافت از ابر");});}',
+    'function pushPocketBackToCloud(silent){if(!PDATA.cloud||(!PDATA.cloud.token&&!PDATA.cloud.customUrl)){if(!silent)toast("اول کد اتصال دیوایس را وارد کن");return;}if(!silent)stopRun();if(!silent)toast("در حال ارسال تغییرات موبایل به ابر...");fetchRemoteCloud().then(function(bundle){var tkKey=(PDATA.track==="radiology"&&bundle.radiology)?"radiology":"surgery";var st=bundle[tkKey];if(!st)throw new Error("noTrack");var mergeU=function(a,b,kf){var mp={},out=[];(a||[]).forEach(function(x){var k=kf(x);mp[k]=x;out.push(x);});(b||[]).forEach(function(x){var k=kf(x);if(!mp[k]){mp[k]=x;out.push(x);}else if(x.box&&mp[k].box&&x.box>mp[k].box){mp[k].box=x.box;}});return out;};st.errorBank=mergeU(st.errorBank,PDATA.errorBank,function(x){return x.id||(x.subject+"|"+x.topic);});st.vocabBank=mergeU(st.vocabBank,PDATA.vocabBank,function(x){return (x.word||"").toLowerCase();});if(st.langAcademy&&PDATA.langFlashcards)st.langAcademy.flashcards=mergeU(st.langAcademy.flashcards,PDATA.langFlashcards,function(x){return x.id||(x.front||"").toLowerCase();});if(PDATA.today&&PDATA.today.day&&PDATA.today.blocks){st.records=st.records||{};st.records[PDATA.today.day]=st.records[PDATA.today.day]||{};PDATA.today.blocks.forEach(function(b){var r=st.records[PDATA.today.day][b.key]||{done:false,seconds:0,notes:""};r.done=Boolean(r.done||b.done);r.seconds=Math.max(Number(r.seconds)||0,Number(b.sec)||0);st.records[PDATA.today.day][b.key]=r;});}bundle.syncedAtMs=Date.now();bundle.deviceName="نسخه جیبی iOS";var c=PDATA.cloud,str=JSON.stringify(bundle);if(c.provider==="google_script"){return fetch(c.customUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"save",secret:c.token||"",payload:bundle})});}if(c.provider==="gist"){return fetch("https://api.github.com/gists/"+encodeURIComponent(c.remoteId),{method:"PATCH",headers:{Accept:"application/vnd.github+json",Authorization:"token "+c.token,"Content-Type":"application/json"},body:JSON.stringify({files:{"vet_tracker_v2_cloud_backup.json":{content:str}}})});}if(c.provider==="jsonbin"){return fetch("https://api.jsonbin.io/v3/b/"+encodeURIComponent(c.remoteId),{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":c.token},body:str});}var h={"Content-Type":"application/json"};if(c.token)h.Authorization=c.token;return fetch(c.customUrl,{method:"PUT",headers:h,body:str});}).then(function(res){if(!res.ok)throw new Error(res.status);if(!silent)toast("⬆️ تایم‌ها، لایتنر و لغات موبایل به ابر ارسال شد ✓");}).catch(function(){if(!silent)toast("خطا در ارسال به ابر");});}',
     'function render(){var m=document.getElementById("appMain");document.getElementById("pkCoins").textContent=toFa(PDATA.coins||0);document.getElementById("topBadge").textContent=navigator.onLine?(PDATA.cloud?"☁️ متصل":"🌐 آنلاین"):"📴 آفلاین";',
     'if(curTab==="today"){var td=PDATA.today||{blocks:[]};var bs=td.blocks||[];var dn=bs.filter(function(x){return x.done;}).length;var pct=bs.length?Math.round((dn/bs.length)*100):0;var totS=bs.reduce(function(a,b){return a+getLiveSec(b);},0);',
       'var h=\'<div class="card"><div class="row" style="justify-content:space-between;"><strong>📅 روز \'+toFa(td.day)+\' (\'+esc(td.weekday)+\' \'+toFa(td.date)+\')</strong><span class="pill sage">\'+toFa(pct)+\'٪ • \'+hms(totS)+\'</span></div><div class="pbar"><div class="pfill" style="width:\'+pct+\'%"></div></div><div class="ipad-grid" style="margin-top:10px;">\'+bs.map(function(b){var isR=(runKey===b.key);return \'<div class="blk \'+(b.done?"done ":"")+(isR?"run":"")+\'"><div class="row" style="justify-content:space-between;"><strong>\'+(b.done?"✅ ":"⬜ ")+esc(b.subject)+\'</strong><span class="pill">\'+toFa(b.time)+\'</span></div>\'+(b.preGoal?\'<div style="font-size:11.6px;color:var(--ind);font-weight:700;">🎯 \'+esc(b.preGoal)+\'</div>\':"")+\'<div class="row" style="justify-content:space-between;margin-top:2px;"><span class="mono" id="pkClk_\'+esc(b.key)+\'" style="font-size:18px;color:\'+(isR?"var(--sage)":"var(--pri)")+\';">\'+hms(getLiveSec(b))+\'</span><div class="row" style="gap:6px;"><button class="btn \'+(isR?"amb":"sage")+\'" style="min-width:74px;min-height:38px;padding:6px 10px;" onclick="toggleRun(\\\'\'+esc(b.key)+\'\\\')">\'+(isR?"⏸ توقف":"▶ شروع")+\'</button><button class="btn" style="min-width:64px;min-height:38px;padding:6px 9px;" onclick="toggleDone(\\\'\'+esc(b.key)+\'\\\')">\'+(b.done?"↺":"✓ انجام")+\'</button></div></div></div>\';}).join("")+\'</div></div>\';',
@@ -33433,7 +33608,7 @@ generateAndDownloadPocketMobile = function() {
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url;
-    a.download = "vet_pocket_ios_v3.6_" + (activeTrack === "radiology" ? "rad" : "surg") + "_" + (new Date().toISOString().slice(0, 10)) + ".html";
+    a.download = "vet_pocket_ios_v3.7_" + (activeTrack === "radiology" ? "rad" : "surg") + "_" + (new Date().toISOString().slice(0, 10)) + ".html";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -33469,6 +33644,527 @@ function bootV35Engines() {
   applyRebasedScheduleIfPresent();
 }
 
+
+/* =========================================================
+   37. V3.7 ENGINE: BULLETPROOF AUTOMATIC TWO-WAY CLOUD SYNC ENGINE
+       (AUTO-BACKUP ON CHANGE + ON HIDE/LOCK, AUTO-LOAD ON BOOT/RESUME/INTERVAL,
+        PULL-BEFORE-PUSH MERGE SAFETY, ACTIVE-TIMER & TYPING PRESERVATION,
+        AND MASTER ON/OFF TOGGLE)
+   ========================================================= */
+
+var _v37BootPullSettled = false;
+var _v37LastPullCheckMs = 0;
+var _v37PullInFlight = false;
+var _v37PeriodicTimer = null;
+var _v37DeferredRenderPending = false;
+var _v37LastPushTs = 0;
+
+function ensureV37CloudAutoDefaults() {
+  extendCloudConfigDefaults();
+  if (typeof cloudSyncConfig.autoMaster !== "boolean") {
+    cloudSyncConfig.autoMaster = (cloudSyncConfig.autoSync !== false || cloudSyncConfig.autoPullOnBoot !== false);
+  }
+  if (typeof cloudSyncConfig.autoSync !== "boolean") cloudSyncConfig.autoSync = true;
+  if (typeof cloudSyncConfig.autoPullOnBoot !== "boolean") cloudSyncConfig.autoPullOnBoot = true;
+  if (typeof cloudSyncConfig.pullBeforePush !== "boolean") cloudSyncConfig.pullBeforePush = true;
+  var pd = parseInt(cloudSyncConfig.autoPushDelaySec, 10);
+  if (isNaN(pd) || pd < 3 || pd > 120) cloudSyncConfig.autoPushDelaySec = 8;
+  var pi = parseInt(cloudSyncConfig.autoPullIntervalMins, 10);
+  if (isNaN(pi) || pi < 0 || pi > 60) cloudSyncConfig.autoPullIntervalMins = 2;
+  if (!cloudSyncConfig.lastRemoteSyncedAt) cloudSyncConfig.lastRemoteSyncedAt = 0;
+  return cloudSyncConfig;
+}
+
+function isAutoCloudPushAllowed() {
+  ensureV37CloudAutoDefaults();
+  return Boolean(cloudSyncConfig.autoMaster && cloudSyncConfig.autoSync && isCloudConfigured());
+}
+
+function isAutoCloudPullAllowed() {
+  ensureV37CloudAutoDefaults();
+  return Boolean(cloudSyncConfig.autoMaster && cloudSyncConfig.autoPullOnBoot && isCloudConfigured());
+}
+
+function isUserCurrentlyTypingInField() {
+  try {
+    var ae = document.activeElement;
+    if (!ae) return false;
+    var tag = (ae.tagName || "").toUpperCase();
+    if (tag === "TEXTAREA") return true;
+    if (tag === "INPUT") {
+      var tp = (ae.type || "text").toLowerCase();
+      return ["checkbox", "radio", "range", "button", "submit", "reset", "file"].indexOf(tp) === -1;
+    }
+    return false;
+  } catch (e) { return false; }
+}
+
+/* Override updateCloudTopbarStatus & renderCloudModalUI & saveCloudConfigFields for V3.7 Master Switch + Settings Sync */
+var _origUpdateCloudTopbarV37 = updateCloudTopbarStatus;
+updateCloudTopbarStatus = function(mode, customTxt) {
+  ensureV37CloudAutoDefaults();
+  _origUpdateCloudTopbarV37(mode, customTxt);
+  var btn = document.getElementById("cloudSyncTopBtn");
+  if (btn && isCloudConfigured() && mode !== "syncing" && navigator.onLine) {
+    if (!cloudSyncConfig.autoMaster) {
+      btn.textContent = "☁️ متصل (دستی)";
+      btn.classList.remove("cloud-synced");
+      btn.classList.add("cloud-syncing");
+    } else if (cloudHasUnsyncedChanges) {
+      btn.textContent = "☁️ در صف ارسال...";
+      btn.classList.remove("cloud-synced");
+      btn.classList.add("cloud-syncing");
+    } else {
+      btn.textContent = customTxt || "☁️ همگام خودکار ✓";
+    }
+  }
+  syncV37AutoCloudControlsUI();
+};
+
+function syncV37AutoCloudControlsUI() {
+  ensureV37CloudAutoDefaults();
+  var on = Boolean(cloudSyncConfig.autoMaster);
+  var conf = isCloudConfigured();
+
+  /* Topbar Tools Popover quick toggle */
+  var topAutoBtn = document.getElementById("cloudAutoMasterTopBtn");
+  if (topAutoBtn) {
+    topAutoBtn.classList.toggle("auto-cloud-on", on);
+    topAutoBtn.classList.toggle("auto-cloud-off", !on);
+    topAutoBtn.textContent = on ? "🔄 خودکار ابر: روشن" : "⏸ خودکار ابر: خاموش";
+  }
+
+  /* Cloud Modal Master Switch & Sub-controls */
+  var mCard = document.getElementById("cloudModalMasterCard");
+  var mBtn  = document.getElementById("cloudModalAutoMasterBtn");
+  var mHint = document.getElementById("cloudMasterSubHint");
+  var subBox = document.getElementById("cloudAutoSuboptsBox");
+  if (mCard) mCard.classList.toggle("is-paused", !on);
+  if (mBtn) {
+    mBtn.classList.toggle("is-off", !on);
+    mBtn.textContent = on ? "🟢 اتوماتیک: روشن" : "⏸ اتوماتیک: خاموش (دستی)";
+  }
+  if (mHint) {
+    mHint.textContent = on
+      ? "فعال است: هر تغییر خودکار روی ابر بکاپ می‌شود و هنگام باز شدن، برگشت به اپ یا به‌صورت دوره‌ای جدیدترین تغییرات خودکار لود می‌شوند."
+      : "فعلاً متوقف است (حالت دستی): هیچ بکاپ یا لود خودکاری انجام نمی‌شود تا زمانی که دوباره روشن کنی یا دکمه «همگام‌سازی دوطرفه الان» را بزنی.";
+  }
+  if (subBox) subBox.classList.toggle("is-disabled", !on);
+
+  var pbp = document.getElementById("cloudPullBeforePushChk");
+  if (pbp) pbp.checked = (cloudSyncConfig.pullBeforePush !== false);
+  var pdSel = document.getElementById("cloudPushDelaySel");
+  if (pdSel) pdSel.value = String(cloudSyncConfig.autoPushDelaySec || 8);
+  var piSel = document.getElementById("cloudPullIntervalSel");
+  if (piSel) piSel.value = String(cloudSyncConfig.autoPullIntervalMins !== undefined ? cloudSyncConfig.autoPullIntervalMins : 2);
+
+  /* Settings View Auto-Sync Panel */
+  var sCard = document.getElementById("settingsCloudAutoBox");
+  var sBtn  = document.getElementById("settingsCloudAutoMasterBtn");
+  var sStat = document.getElementById("settingsCloudAutoStatus");
+  var sGrid = document.getElementById("settingsCloudTimingGrid");
+  if (sCard) sCard.classList.toggle("is-paused", !on);
+  if (sBtn) {
+    sBtn.classList.toggle("is-off", !on);
+    sBtn.textContent = on ? "🟢 خودکار: روشن" : "⏸ خودکار: خاموش";
+  }
+  if (sGrid) sGrid.style.opacity = on ? "1" : "0.48";
+  if (sStat) {
+    if (!conf) {
+      sStat.innerHTML = '⚪ هنوز فضای ابری متصل نشده است — روی <strong>«☁️ همگام‌سازی ابری»</strong> بزن تا گوگل درایو یا گیت‌هاب را وصل کنی.';
+    } else {
+      var ago = cloudSyncConfig.lastSyncedAt ? Math.max(0, Math.round((Date.now() - cloudSyncConfig.lastSyncedAt) / 60000)) : null;
+      var agoStr = ago === null ? "هنوز همگام‌سازی نشده" : (ago === 0 ? "همین الان" : (toFaDigits(ago) + " دقیقه پیش"));
+      var dirStr = cloudSyncConfig.lastSyncDir === "pull" ? "دریافت از ابر" : "ارسال به ابر";
+      var devStr = cloudSyncConfig.lastSyncDevice ? (" • دیوایس: " + escapeHtml(cloudSyncConfig.lastSyncDevice)) : "";
+      sStat.innerHTML = (on ? '<span style="color:var(--sage); font-weight:800;">🟢 خودکار فعال</span>' : '<span style="color:var(--amber); font-weight:800;">⏸ خودکار متوقف (دستی)</span>') +
+        ' • آخرین همگام‌سازی: <strong>' + agoStr + '</strong> (' + dirStr + ')' + devStr;
+    }
+  }
+  var spSel = document.getElementById("setCloudPushDelaySel");
+  if (spSel) spSel.value = String(cloudSyncConfig.autoPushDelaySec || 8);
+  var siSel = document.getElementById("setCloudPullIntervalSel");
+  if (siSel) siSel.value = String(cloudSyncConfig.autoPullIntervalMins !== undefined ? cloudSyncConfig.autoPullIntervalMins : 2);
+}
+
+var _origRenderCloudModalV37 = renderCloudModalUI;
+renderCloudModalUI = function() {
+  ensureV37CloudAutoDefaults();
+  _origRenderCloudModalV37();
+  syncV37AutoCloudControlsUI();
+};
+
+var _origSaveCloudFieldsV37 = saveCloudConfigFields;
+saveCloudConfigFields = function() {
+  ensureV37CloudAutoDefaults();
+  var pbp = document.getElementById("cloudPullBeforePushChk");
+  if (pbp) cloudSyncConfig.pullBeforePush = Boolean(pbp.checked);
+  var pdSel = document.getElementById("cloudPushDelaySel");
+  if (pdSel) cloudSyncConfig.autoPushDelaySec = Math.max(3, parseInt(pdSel.value, 10) || 8);
+  var piSel = document.getElementById("cloudPullIntervalSel");
+  if (piSel) cloudSyncConfig.autoPullIntervalMins = Math.max(0, parseInt(piSel.value, 10) || 0);
+  _origSaveCloudFieldsV37();
+  restartV37PeriodicCloudSyncTimer();
+  syncV37AutoCloudControlsUI();
+};
+
+function toggleCloudAutoMaster() {
+  ensureV37CloudAutoDefaults();
+  cloudSyncConfig.autoMaster = !cloudSyncConfig.autoMaster;
+  if (cloudSyncConfig.autoMaster) {
+    /* When turning Master back ON, ensure at least autoSync & autoPullOnBoot are enabled if both were off */
+    if (!cloudSyncConfig.autoSync && !cloudSyncConfig.autoPullOnBoot) {
+      cloudSyncConfig.autoSync = true;
+      cloudSyncConfig.autoPullOnBoot = true;
+    }
+  } else {
+    if (cloudAutoTimer) { clearTimeout(cloudAutoTimer); cloudAutoTimer = null; }
+  }
+  persistCloudConfig();
+  restartV37PeriodicCloudSyncTimer();
+  updateCloudTopbarStatus();
+  if (document.getElementById("cloudSyncModal") && document.getElementById("cloudSyncModal").classList.contains("open")) {
+    renderCloudModalUI();
+  }
+  if (cloudSyncConfig.autoMaster) {
+    showToast("🟢 همگام‌سازی خودکار ابری روشن شد — در حال بررسی جدیدترین تغییرات...");
+    if (isCloudConfigured() && navigator.onLine) {
+      setTimeout(function() { runSmartCloudPullCheck(true, true); }, 350);
+    }
+  } else {
+    showToast("⏸ همگام‌سازی خودکار ابری خاموش شد (فقط با دکمه دستی همگام می‌شود)");
+  }
+}
+
+function setCloudAutoPushDelaySec(val) {
+  ensureV37CloudAutoDefaults();
+  cloudSyncConfig.autoPushDelaySec = Math.max(3, Math.min(120, parseInt(val, 10) || 8));
+  persistCloudConfig();
+  syncV37AutoCloudControlsUI();
+  showToast("⏱ تاخیر بکاپ خودکار روی " + toFaDigits(cloudSyncConfig.autoPushDelaySec) + " ثانیه تنظیم شد ✓");
+}
+
+function setCloudAutoPullIntervalMins(val) {
+  ensureV37CloudAutoDefaults();
+  var m = Math.max(0, Math.min(60, parseInt(val, 10) || 0));
+  cloudSyncConfig.autoPullIntervalMins = m;
+  persistCloudConfig();
+  restartV37PeriodicCloudSyncTimer();
+  syncV37AutoCloudControlsUI();
+  showToast(m > 0 ? ("🔄 بررسی خودکار ابر روی هر " + toFaDigits(m) + " دقیقه تنظیم شد ✓") : "🔄 بررسی خودکار فقط هنگام باز شدن و برگشت به اپ تنظیم شد ✓");
+}
+
+/* ---------- SMART PULL & MERGE (PRESERVES RUNNING TIMER & NEVER JUMPS CURSOR) ---------- */
+function applyMergedRemoteBundleSeamlessly(bundle, isSilent, forceNotice) {
+  if (!bundle) return false;
+  var prevTimer = state && state.activeTimer ? cloneObj(state.activeTimer) : null;
+  var prevSelectedDay = state ? state.selectedDay : null;
+
+  lastInspectedCloudBundle = bundle;
+  var readRaw = function(k) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } };
+  var mergedSurg = bundle.surgery ? smartMergeTrackStates(readRaw(TRACK_STORAGE_KEYS.surgery), bundle.surgery) : readRaw(TRACK_STORAGE_KEYS.surgery);
+  var mergedRad  = bundle.radiology ? smartMergeTrackStates(readRaw(TRACK_STORAGE_KEYS.radiology), bundle.radiology) : readRaw(TRACK_STORAGE_KEYS.radiology);
+
+  if (mergedSurg) try { localStorage.setItem(TRACK_STORAGE_KEYS.surgery, JSON.stringify(mergedSurg)); } catch (e) {}
+  if (mergedRad)  try { localStorage.setItem(TRACK_STORAGE_KEYS.radiology, JSON.stringify(mergedRad)); } catch (e) {}
+  if (bundle.aiVault && cloudSyncConfig.syncAiData !== false) {
+    try { mergeAiVaultFromCloud(bundle.aiVault); } catch (e) {}
+  }
+
+  state = loadStateSync();
+  /* Preserve active running stopwatch on THIS device! */
+  state.activeTimer = prevTimer;
+  if (prevSelectedDay && findDayOptional(prevSelectedDay)) state.selectedDay = prevSelectedDay;
+  applyRebasedScheduleIfPresent();
+  saveState(true, true);
+
+  cloudSyncConfig.lastRemoteSyncedAt = Number(bundle.syncedAtMs || Date.now());
+  cloudSyncConfig.lastSyncedAt = Date.now();
+  cloudSyncConfig.lastSyncDir = "pull";
+  cloudSyncConfig.lastSyncDevice = bundle.deviceName || "ابر";
+  persistCloudConfig();
+
+  if (isUserCurrentlyTypingInField()) {
+    _v37DeferredRenderPending = true;
+  } else {
+    applyTheme();
+    _lastSidebarRenderSig = "";
+    renderAllVisible();
+  }
+  updateCloudTopbarStatus();
+  if (!isSilent || forceNotice) {
+    showToast("☁️ جدیدترین تغییرات از «" + (bundle.deviceName || "حافظه ابری") + "» خودکار بارگذاری شد ✓");
+  }
+  return true;
+}
+
+function runSmartCloudPullCheck(isSilent, pushAfterIfDirty, onDone) {
+  var finish = function(pulled) {
+    _v37BootPullSettled = true;
+    if (typeof onDone === "function") onDone(pulled);
+    if (pushAfterIfDirty && cloudHasUnsyncedChanges && isAutoCloudPushAllowed() && navigator.onLine) {
+      setTimeout(function() { executeV37SilentAutoPush(); }, 400);
+    }
+  };
+  if (!navigator.onLine || !isCloudConfigured()) { finish(false); return; }
+  if (isSilent && !isAutoCloudPullAllowed()) { finish(false); return; }
+  if (cloudSyncConfig.provider === "google_drive" && !isGoogleOAuthValid()) { finish(false); return; }
+  if (_v37PullInFlight || cloudSyncInFlight) { finish(false); return; }
+
+  _v37PullInFlight = true;
+  _v37LastPullCheckMs = Date.now();
+  if (!isSilent) updateCloudTopbarStatus("syncing", "☁️ بررسی ابر...");
+
+  var doFetch = function() {
+    fetchCloudBundlePromise().then(function(bundle) {
+      _v37PullInFlight = false;
+      if (!bundle) {
+        updateCloudTopbarStatus();
+        finish(false);
+        return;
+      }
+      var remTs = Number(bundle.syncedAtMs || 0);
+      var knownRemTs = Number(cloudSyncConfig.lastRemoteSyncedAt || 0);
+      var locSyncTs = Number(cloudSyncConfig.lastSyncedAt || 0);
+      var isFromOtherSnapshot = (remTs > 0 && remTs !== knownRemTs && (remTs > locSyncTs - 2000 || knownRemTs === 0));
+      if (isFromOtherSnapshot || (!isSilent && remTs > 0)) {
+        applyMergedRemoteBundleSeamlessly(bundle, isSilent, isFromOtherSnapshot);
+        finish(true);
+      } else {
+        if (remTs > 0) {
+          cloudSyncConfig.lastRemoteSyncedAt = remTs;
+          persistCloudConfig();
+        }
+        updateCloudTopbarStatus();
+        if (!isSilent && !pushAfterIfDirty) showToast("☁️ اطلاعات این دستگاه کاملاً به‌روز است ✓");
+        finish(false);
+      }
+    }).catch(function(err) {
+      _v37PullInFlight = false;
+      updateCloudTopbarStatus();
+      if (!isSilent) showToast("⚠️ خطا در بررسی ابر: " + (err && err.message ? err.message : "اینترنت را چک کن"));
+      finish(false);
+    });
+  };
+
+  if (cloudSyncConfig.provider === "gist" && !cloudSyncConfig.remoteId && cloudSyncConfig.token) {
+    findExistingGithubGistPromise(cloudSyncConfig.token).then(function(foundId) {
+      if (foundId) {
+        cloudSyncConfig.remoteId = foundId;
+        persistCloudConfig();
+        doFetch();
+      } else {
+        _v37PullInFlight = false;
+        finish(false);
+      }
+    }).catch(function() { _v37PullInFlight = false; finish(false); });
+  } else {
+    doFetch();
+  }
+}
+
+/* Override autoPullCloudOnBootIfNewer to route through our V3.7 smart pull engine! */
+autoPullCloudOnBootIfNewer = function() {
+  runSmartCloudPullCheck(true, true);
+};
+
+/* ---------- SMART AUTO-PUSH (PULL-BEFORE-PUSH + FAST DEBOUNCE + KEEPALIVE ON HIDE) ---------- */
+function executeV37SilentAutoPush() {
+  if (!isAutoCloudPushAllowed() || !navigator.onLine || !cloudHasUnsyncedChanges) return;
+  if (!_v37BootPullSettled) {
+    /* Wait until initial boot pull finishes so stale local data NEVER overwrites newer cloud data! */
+    setTimeout(executeV37SilentAutoPush, 1200);
+    return;
+  }
+  if (cloudSyncInFlight || _v37PullInFlight) return;
+
+  var needPrePull = (cloudSyncConfig.pullBeforePush !== false) &&
+    isAutoCloudPullAllowed() &&
+    (Date.now() - _v37LastPullCheckMs > 35000);
+
+  if (needPrePull) {
+    runSmartCloudPullCheck(true, false, function() {
+      if (cloudHasUnsyncedChanges && isAutoCloudPushAllowed() && navigator.onLine) {
+        _v37LastPushTs = Date.now();
+        pushCloudBackupNow(true);
+      }
+    });
+  } else {
+    _v37LastPushTs = Date.now();
+    pushCloudBackupNow(true);
+  }
+}
+
+/* Keep lastRemoteSyncedAt in sync whenever pushCloudBackupNow succeeds! */
+var _origBuildBundleV37 = buildDualTrackCloudBundle;
+buildDualTrackCloudBundle = function() {
+  var b = _origBuildBundleV37();
+  window._v37LastBuiltBundleTs = b.syncedAtMs;
+  return b;
+};
+
+var _origPersistCloudV37 = persistCloudConfig;
+persistCloudConfig = function() {
+  if (cloudSyncConfig && cloudSyncConfig.lastSyncDir === "push" && window._v37LastBuiltBundleTs) {
+    cloudSyncConfig.lastRemoteSyncedAt = window._v37LastBuiltBundleTs;
+    cloudSyncConfig.lastSyncDevice = cloudSyncConfig.deviceName || getDefaultDeviceName();
+  }
+  _origPersistCloudV37();
+};
+
+/* Override scheduleCloudAutoBackup with configurable fast debounce (default 8s instead of 40s!) */
+scheduleCloudAutoBackup = function() {
+  ensureV37CloudAutoDefaults();
+  if (!isAutoCloudPushAllowed()) return;
+  cloudHasUnsyncedChanges = true;
+  if (!navigator.onLine) { updateCloudTopbarStatus(); return; }
+  updateCloudTopbarStatus();
+  if (cloudAutoTimer) clearTimeout(cloudAutoTimer);
+  var delayMs = Math.max(3, parseInt(cloudSyncConfig.autoPushDelaySec, 10) || 8) * 1000;
+  cloudAutoTimer = setTimeout(function() {
+    executeV37SilentAutoPush();
+  }, delayMs);
+};
+
+/* Keepalive emergency flush when locking iPhone, switching apps, or closing tab! */
+function flushCloudBackupOnBackground() {
+  if (!isAutoCloudPushAllowed() || !cloudHasUnsyncedChanges || !navigator.onLine || !_v37BootPullSettled) return;
+  if (cloudSyncInFlight) return;
+  if (cloudAutoTimer) { clearTimeout(cloudAutoTimer); cloudAutoTimer = null; }
+  try {
+    var prov = cloudSyncConfig.provider;
+    var bundle = buildDualTrackCloudBundle();
+    var str = JSON.stringify(bundle);
+    var useKeepalive = (str.length < 60000); /* keepalive body cap is ~64KB in browsers */
+    if (prov === "google_script" && cloudSyncConfig.customUrl) {
+      fetch(cloudSyncConfig.customUrl, {
+        method: "POST",
+        keepalive: useKeepalive,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "save", secret: cloudSyncConfig.token || "", payload: bundle })
+      }).then(function(r) { return r.json(); }).then(function(d) {
+        if (d && d.ok !== false) {
+          cloudHasUnsyncedChanges = false;
+          cloudSyncConfig.lastSyncedAt = Date.now();
+          cloudSyncConfig.lastSyncDir = "push";
+          cloudSyncConfig.lastRemoteSyncedAt = bundle.syncedAtMs;
+          persistCloudConfig();
+        }
+      }).catch(function() {});
+      return;
+    }
+    /* For GitHub Gist, JSONBin, Google Drive or larger payloads, trigger normal silent push immediately */
+    pushCloudBackupNow(true);
+  } catch (e) {}
+}
+
+/* 1-Click Manual Full Two-Way Sync (works even when Auto-Sync is paused!) */
+function runFullTwoWaySyncNow(isSilent) {
+  if (!isCloudConfigured()) {
+    openCloudSyncModal();
+    showToast("ابتدا سرویس ابری (گوگل درایو یا گیت‌هاب) را وصل کن.");
+    return;
+  }
+  if (!navigator.onLine) {
+    showToast("دستگاه آفلاین است — پس از اتصال به اینترنت همگام می‌شود 📡");
+    return;
+  }
+  if (!isSilent) showToast("🔄 در حال بررسی ابر، ادغام جدیدترین تغییرات و ارسال بکاپ...");
+  runSmartCloudPullCheck(false, false, function() {
+    cloudHasUnsyncedChanges = true;
+    pushCloudBackupNow(Boolean(isSilent));
+  });
+}
+
+/* Periodic Background Polling Timer */
+function restartV37PeriodicCloudSyncTimer() {
+  if (_v37PeriodicTimer) { clearInterval(_v37PeriodicTimer); _v37PeriodicTimer = null; }
+  ensureV37CloudAutoDefaults();
+  var mins = parseInt(cloudSyncConfig.autoPullIntervalMins, 10);
+  if (!cloudSyncConfig.autoMaster || !cloudSyncConfig.autoPullOnBoot || !(mins > 0)) return;
+  _v37PeriodicTimer = setInterval(function() {
+    if (document.visibilityState !== "visible" || !navigator.onLine) return;
+    if (!isAutoCloudPullAllowed() || _v37PullInFlight || cloudSyncInFlight) return;
+    runSmartCloudPullCheck(true, true);
+  }, mins * 60 * 1000);
+}
+
+/* Deferred UI refresh after user finishes typing if a background pull happened mid-keystroke */
+document.addEventListener("focusout", function() {
+  if (!_v37DeferredRenderPending) return;
+  setTimeout(function() {
+    if (_v37DeferredRenderPending && !isUserCurrentlyTypingInField()) {
+      _v37DeferredRenderPending = false;
+      applyTheme();
+      _lastSidebarRenderSig = "";
+      renderAllVisible();
+    }
+  }, 260);
+}, true);
+
+/* Lifecycle listeners: Flush on Hide/Lock, Auto-Pull on Return/Foreground/Online! */
+document.addEventListener("visibilitychange", function() {
+  if (document.visibilityState === "hidden") {
+    flushCloudBackupOnBackground();
+  } else if (document.visibilityState === "visible") {
+    if (isAutoCloudPullAllowed() && navigator.onLine && (Date.now() - _v37LastPullCheckMs > 12000)) {
+      setTimeout(function() { runSmartCloudPullCheck(true, true); }, 500);
+    }
+  }
+});
+window.addEventListener("pagehide", function() {
+  flushCloudBackupOnBackground();
+});
+window.addEventListener("online", function() {
+  if (isAutoCloudPullAllowed()) {
+    setTimeout(function() { runSmartCloudPullCheck(true, true); }, 1200);
+  } else if (isAutoCloudPushAllowed() && cloudHasUnsyncedChanges) {
+    setTimeout(function() { executeV37SilentAutoPush(); }, 1800);
+  }
+});
+
+/* Extend buildPortableVaultPayload & applyPortableVaultPayload so Auto-Sync settings travel across devices! */
+var _origBuildVaultV37 = buildPortableVaultPayload;
+buildPortableVaultPayload = function() {
+  var v = _origBuildVaultV37();
+  ensureV37CloudAutoDefaults();
+  if (v && v.cloud) {
+    v.cloud.autoMaster = Boolean(cloudSyncConfig.autoMaster);
+    v.cloud.autoPushDelaySec = cloudSyncConfig.autoPushDelaySec;
+    v.cloud.autoPullIntervalMins = cloudSyncConfig.autoPullIntervalMins;
+    v.cloud.pullBeforePush = Boolean(cloudSyncConfig.pullBeforePush);
+  }
+  return v;
+};
+
+var _origApplyVaultV37 = applyPortableVaultPayload;
+applyPortableVaultPayload = function(vObj) {
+  var changed = _origApplyVaultV37(vObj);
+  if (vObj && vObj.cloud) {
+    if (typeof vObj.cloud.autoMaster === "boolean") cloudSyncConfig.autoMaster = vObj.cloud.autoMaster;
+    if (vObj.cloud.autoPushDelaySec) cloudSyncConfig.autoPushDelaySec = vObj.cloud.autoPushDelaySec;
+    if (vObj.cloud.autoPullIntervalMins !== undefined) cloudSyncConfig.autoPullIntervalMins = vObj.cloud.autoPullIntervalMins;
+    if (typeof vObj.cloud.pullBeforePush === "boolean") cloudSyncConfig.pullBeforePush = vObj.cloud.pullBeforePush;
+  }
+  return changed;
+};
+
+function bootV37CloudAutoSync() {
+  ensureV37CloudAutoDefaults();
+  /* Populate Cloud Modal inputs once at boot so DOM never has blank stale defaults! */
+  try { renderCloudModalUI(); } catch (e) {}
+  restartV37PeriodicCloudSyncTimer();
+  /* Safety release if offline or autoPull disabled */
+  if (!navigator.onLine || !isAutoCloudPullAllowed()) {
+    _v37BootPullSettled = true;
+  } else {
+    setTimeout(function() {
+      if (!_v37BootPullSettled) runSmartCloudPullCheck(true, true);
+    }, 950);
+  }
+  syncV37AutoCloudControlsUI();
+}
+
 /* Always boot directly on today's main page! */
 initDeviceTurboAndPwa();
 bootV35Engines();
@@ -33486,6 +34182,7 @@ bootV30Engines();
 bootV31Engines();
 bootV33Engines();
 bootV34Engines();
+bootV37CloudAutoSync();
 applySmartEcoModeState();
 syncFloatingMiniSettingsUI();
 updateCloudTopbarStatus();
