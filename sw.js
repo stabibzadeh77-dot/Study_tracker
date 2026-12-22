@@ -1,5 +1,5 @@
 /* Service Worker — Dr. Tabibzadeh Veterinary Specialty Academy (Network-First for Instant Updates!) */
-const CACHE_NAME = "dr-tabibzadeh-academy-v3.9";
+const CACHE_NAME = "dr-tabibzadeh-academy-v4.0";
 const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", function(event) {
@@ -43,7 +43,7 @@ self.addEventListener("fetch", function(event) {
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
-  if (url.searchParams.has("_t") || url.searchParams.has("_upd") || url.pathname.indexOf("version.json") !== -1) {
+  if (url.searchParams.has("_t") || url.searchParams.has("_upd") || url.pathname.indexOf("version.json") !== -1 || url.pathname.indexOf("users.json") !== -1) {
     return;
   }
   event.respondWith(

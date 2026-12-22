@@ -1,0 +1,10 @@
+{
+  "schema": "4.0",
+  "updatedAt": 1,
+  "adminUsername": "admin",
+  "adminDisplayName": "دکتر سروش طبیب‌زاده (مدیریت)",
+  "adminSalt": "vet_admin_init_salt_v40",
+  "adminPassHash": "e505b6e0f38d196bcc4481d74f3e06bc",
+  "reportInboxUrl": "",
+  "users": []
+}
