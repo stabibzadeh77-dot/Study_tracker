@@ -1,10 +1,12 @@
 {
-  "schema": "4.0",
-  "updatedAt": 1,
-  "adminUsername": "admin",
+  "schema": "4.2",
+  "updatedAt": 1797946228615,
+  "adminUpdatedAt": 1797946228615,
+  "adminUsername": "s.tabibzadeh77",
   "adminDisplayName": "دکتر سروش طبیب‌زاده (مدیریت)",
-  "adminSalt": "vet_admin_init_salt_v40",
-  "adminPassHash": "e505b6e0f38d196bcc4481d74f3e06bc",
+  "adminSalt": "adm_s_1797946228615_64794",
+  "adminPassHash": "32115661bbc5a5cee72846ea79bc7d9b",
   "reportInboxUrl": "",
+  "deletedUsers": {},
   "users": []
 }
