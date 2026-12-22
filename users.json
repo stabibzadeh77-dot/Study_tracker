@@ -1,12 +1,7 @@
 {
-  "schema": "4.2",
-  "updatedAt": 1797956509512,
-  "adminUpdatedAt": 1797956509512,
-  "adminUsername": "s.tabibzadeh77",
-  "adminDisplayName": "دکتر سروش طبیب‌زاده (مدیریت)",
-  "adminSalt": "adm_s_1797956509512_95586",
-  "adminPassHash": "fa010cfd6dc2d900e2e261109b081abc",
+  "schema": "5.2",
+  "updatedAt": 1,
   "reportInboxUrl": "",
-  "deletedUsers": {},
+  "academyGoogleClientId": "",
   "users": []
 }
