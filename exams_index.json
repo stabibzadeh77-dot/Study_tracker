@@ -1,6 +1,6 @@
 {
   "schema": "4.5",
-  "updatedAt": 1798005154797,
+  "updatedAt": 1798005545700,
   "exams": [
     {
       "id": "exam_1798005154794_519",
@@ -39,7 +39,7 @@
       },
       "schedule": {
         "mode": "always_open",
-        "startAt": 1798025400000,
+        "startAt": 1798003800000,
         "endAt": 0,
         "postExpiryMode": "never_expire",
         "examMode": true
@@ -56,7 +56,7 @@
       "active": true,
       "filePath": "exams/exam_1798005154794_519.json",
       "createdAt": 1798005154797,
-      "updatedAt": 1798005154797
+      "updatedAt": 1798005545700
     }
   ]
 }
