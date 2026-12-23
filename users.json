@@ -1,7 +1,8 @@
 {
-  "schema": "6.2",
-  "updatedAt": 1,
+  "schema": "4.9",
+  "updatedAt": 1798015268458,
   "reportInboxUrl": "",
   "academyGoogleClientId": "",
-  "users": []
+  "users": [],
+  "oauthSchemaVersion": "6.10"
 }
