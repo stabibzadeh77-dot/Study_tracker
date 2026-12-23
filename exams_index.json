@@ -1,5 +1,62 @@
 {
   "schema": "4.5",
-  "updatedAt": 0,
-  "exams": []
+  "updatedAt": 1798005154797,
+  "exams": [
+    {
+      "id": "exam_1798005154794_519",
+      "title": "آزمون دکتری تخصصی جراحی",
+      "subtitle": "آزمون مباحث روز",
+      "track": "surgery",
+      "dayMode": "today",
+      "specificDay": 14,
+      "note": "",
+      "audienceMode": "all_track",
+      "allowedUsers": [],
+      "questionCount": 60,
+      "subjects": [
+        "جراحی دام بزرگ",
+        "جراحی دام کوچک",
+        "اصول جراحی و هوشبری",
+        "کلینیکال پاتولوژی",
+        "داخلی دام کوچک",
+        "تولیدمثل و اورام پستان"
+      ],
+      "subjectCounts": {
+        "جراحی دام بزرگ": 9,
+        "جراحی دام کوچک": 6,
+        "اصول جراحی و هوشبری": 10,
+        "کلینیکال پاتولوژی": 13,
+        "داخلی دام کوچک": 13,
+        "تولیدمثل و اورام پستان": 9
+      },
+      "subjectWeights": {
+        "جراحی دام بزرگ": 3,
+        "جراحی دام کوچک": 2,
+        "اصول جراحی و هوشبری": 3,
+        "کلینیکال پاتولوژی": 4,
+        "داخلی دام کوچک": 4,
+        "تولیدمثل و اورام پستان": 3
+      },
+      "schedule": {
+        "mode": "always_open",
+        "startAt": 1798025400000,
+        "endAt": 0,
+        "postExpiryMode": "never_expire",
+        "examMode": true
+      },
+      "settings": {
+        "durationMins": 60,
+        "negativeMarking": true,
+        "allowPause": true,
+        "allowRetake": true,
+        "showAnswerKeyAfter": true,
+        "autoImportErrorsAndBlitz": true,
+        "defaultViewMode": "list"
+      },
+      "active": true,
+      "filePath": "exams/exam_1798005154794_519.json",
+      "createdAt": 1798005154797,
+      "updatedAt": 1798005154797
+    }
+  ]
 }
