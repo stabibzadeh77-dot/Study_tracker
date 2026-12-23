@@ -43,7 +43,7 @@ self.addEventListener("fetch", function(event) {
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
-  if (url.searchParams.has("_t") || url.searchParams.has("_upd") || url.searchParams.has("_l") || url.pathname.indexOf("version.json") !== -1 || url.pathname.indexOf("users.json") !== -1 || url.pathname.indexOf("exams_index.json") !== -1 || url.pathname.indexOf("notifications.json") !== -1 || url.pathname.indexOf("exam_stats.json") !== -1 || url.pathname.indexOf("/exams/") !== -1) {
+  if (url.searchParams.has("_t") || url.searchParams.has("_upd") || url.pathname.indexOf("version.json") !== -1 || url.pathname.indexOf("users.json") !== -1 || url.pathname.indexOf("exams_index.json") !== -1 || url.pathname.indexOf("notifications.json") !== -1 || url.pathname.indexOf("exam_stats.json") !== -1 || url.pathname.indexOf("/exams/") !== -1) {
     return;
   }
   event.respondWith(
