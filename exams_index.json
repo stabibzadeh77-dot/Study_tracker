@@ -1,7 +1,71 @@
 {
   "schema": "4.5",
-  "updatedAt": 1798091075225,
+  "updatedAt": 1798094068664,
   "exams": [
+    {
+      "id": "exam_1798094068111_155",
+      "title": "آزمون چند درسی",
+      "subtitle": "داخلی-کلینیکال-تولید مثل- رادیو و لنگش",
+      "track": "both",
+      "dayMode": "specific_day",
+      "specificDay": 25,
+      "note": "",
+      "audienceMode": "all_track",
+      "allowedUsers": [],
+      "questionCount": 60,
+      "subjects": [
+        "کلینیکال پاتولوژی",
+        "داخلی دام کوچک",
+        "تولیدمثل و اورام پستان",
+        "رادیولوژی",
+        "لنگش",
+        "پاتولوژی اختصاصی",
+        "داخلی دام بزرگ"
+      ],
+      "subjectCounts": {
+        "کلینیکال پاتولوژی": 11,
+        "داخلی دام کوچک": 11,
+        "تولیدمثل و اورام پستان": 8,
+        "رادیولوژی": 5,
+        "لنگش": 3,
+        "پاتولوژی اختصاصی": 11,
+        "داخلی دام بزرگ": 11
+      },
+      "subjectWeights": {
+        "کلینیکال پاتولوژی": 4,
+        "داخلی دام کوچک": 4,
+        "تولیدمثل و اورام پستان": 3,
+        "رادیولوژی": 2,
+        "لنگش": 1,
+        "پاتولوژی اختصاصی": 4,
+        "داخلی دام بزرگ": 4
+      },
+      "schedule": {
+        "mode": "always_open",
+        "startAt": 1798090200000,
+        "endAt": 0,
+        "postExpiryMode": "never_expire",
+        "examMode": true,
+        "tarazPoolMode": "unified",
+        "reportAccessEndAt": 0
+      },
+      "settings": {
+        "durationMins": 60,
+        "negativeMarking": true,
+        "allowPause": true,
+        "allowRetake": true,
+        "showAnswerKeyAfter": true,
+        "autoImportErrorsAndBlitz": true,
+        "defaultViewMode": "list"
+      },
+      "active": true,
+      "filePath": "exams/exam_1798094068111_155.json",
+      "createdAt": 1798094068111,
+      "updatedAt": 1798094068664,
+      "tarazPoolMode": "unified",
+      "reportAccessEndAt": 0,
+      "revokedReportUsers": []
+    },
     {
       "id": "exam_1798005154794_519",
       "title": "آزمون دکتری تخصصی جراحی",
