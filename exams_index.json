@@ -1,14 +1,14 @@
 {
   "schema": "4.5",
-  "updatedAt": 1798005545700,
+  "updatedAt": 1798091075225,
   "exams": [
     {
       "id": "exam_1798005154794_519",
       "title": "آزمون دکتری تخصصی جراحی",
       "subtitle": "آزمون مباحث روز",
-      "track": "surgery",
-      "dayMode": "today",
-      "specificDay": 14,
+      "track": "both",
+      "dayMode": "specific_day",
+      "specificDay": 24,
       "note": "",
       "audienceMode": "all_track",
       "allowedUsers": [],
@@ -42,7 +42,9 @@
         "startAt": 1798003800000,
         "endAt": 0,
         "postExpiryMode": "never_expire",
-        "examMode": true
+        "examMode": true,
+        "tarazPoolMode": "unified",
+        "reportAccessEndAt": 0
       },
       "settings": {
         "durationMins": 60,
@@ -56,7 +58,10 @@
       "active": true,
       "filePath": "exams/exam_1798005154794_519.json",
       "createdAt": 1798005154797,
-      "updatedAt": 1798005545700
+      "updatedAt": 1798091075225,
+      "tarazPoolMode": "unified",
+      "reportAccessEndAt": 0,
+      "revokedReportUsers": []
     }
   ]
 }
