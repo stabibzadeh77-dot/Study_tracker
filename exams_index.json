@@ -1,7 +1,75 @@
 {
   "schema": "4.5",
-  "updatedAt": 1798094068664,
+  "updatedAt": 1798181079595,
   "exams": [
+    {
+      "id": "exam_1798181079040_686",
+      "title": "آزمون آمادگی کنکور تخصص دامپزشکی از دروس: جراحی دام بزرگ، کلینیکال پاتولوژی، داخلی دام کوچک، تولیدمثل و اورام پستان، جراحی دام کوچک، پاتولوژی اختصاصی",
+      "subtitle": "جراحی دام بزرگ: دهان و دندان، گوارش، پرینه و رکتوواژینال، زایمان و رحم، عقیم‌سازی ماده | کلینیکال پاتولوژی: لکوسیت، ائوزینوفیل، لنفوسیت، مونوسیت، لکوگرام | داخلی دام کوچک: چشم، پلک، ملتحمه | تولیدمثل و اورام پستان: زایمان و رحم، تولیدمثل | جراحی دام کوچک: زایمان و رحم، اپیزیوتومی و اپیزیوپلاستی، ادراری و کلیه | پاتولوژی اختصاصی: غدد بزاقی، گوارش",
+      "track": "both",
+      "dayMode": "specific_day",
+      "specificDay": 26,
+      "note": "",
+      "audienceMode": "all_track",
+      "allowedUsers": [],
+      "questionCount": 60,
+      "subjects": [
+        "جراحی دام بزرگ",
+        "کلینیکال پاتولوژی",
+        "داخلی دام کوچک",
+        "تولیدمثل و اورام پستان",
+        "جراحی دام کوچک",
+        "پاتولوژی اختصاصی"
+      ],
+      "subjectCounts": {
+        "جراحی دام بزرگ": 9,
+        "کلینیکال پاتولوژی": 12,
+        "داخلی دام کوچک": 12,
+        "تولیدمثل و اورام پستان": 9,
+        "جراحی دام کوچک": 6,
+        "پاتولوژی اختصاصی": 12
+      },
+      "subjectWeights": {
+        "جراحی دام بزرگ": 3,
+        "کلینیکال پاتولوژی": 4,
+        "داخلی دام کوچک": 4,
+        "تولیدمثل و اورام پستان": 3,
+        "جراحی دام کوچک": 2,
+        "پاتولوژی اختصاصی": 4
+      },
+      "schedule": {
+        "mode": "always_open",
+        "startAt": 1798176600000,
+        "endAt": 0,
+        "postExpiryMode": "never_expire",
+        "examMode": true,
+        "tarazPoolMode": "unified",
+        "reportAccessEndAt": 0
+      },
+      "settings": {
+        "durationMins": 60,
+        "negativeMarking": true,
+        "allowPause": true,
+        "allowRetake": true,
+        "showAnswerKeyAfter": true,
+        "autoImportErrorsAndBlitz": true,
+        "defaultViewMode": "list"
+      },
+      "active": true,
+      "filePath": "exams/exam_1798181079040_686.json",
+      "createdAt": 1798181079040,
+      "updatedAt": 1798181079595,
+      "reportGroupMode": "auto",
+      "examKind": "topical",
+      "showPublisherToUsers": false,
+      "publishedByDisplayName": "دکتر سروش طبیب‌زاده طهرانی (مدیریت)",
+      "publishedByTagLabel": "مدیریت",
+      "publishedByTagColor": "#1D4373",
+      "publishedByTagIcon": "🛡️",
+      "tarazPoolMode": "unified",
+      "reportAccessEndAt": 0,
+      "revokedReportUsers": []
+    },
     {
       "id": "exam_1798094068111_155",
       "title": "آزمون چند درسی",
