@@ -1,5 +1,5 @@
-/* Service Worker — Dr. Tabibzadeh Veterinary Specialty Academy (Network-First for Instant Updates!) */
-const CACHE_NAME = "dr-tabibzadeh-academy-v7.4.1";
+/* Service Worker — Dr. Tabibzadeh Veterinary Specialty Academy v7.4.2 (Instant Stale-While-Revalidate!) */
+const CACHE_NAME = "dr-tabibzadeh-academy-v7.4.2";
 const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", function(event) {
@@ -43,19 +43,21 @@ self.addEventListener("fetch", function(event) {
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
-  if (url.searchParams.has("_t") || url.searchParams.has("_upd") || url.searchParams.has("_l") || url.pathname.indexOf("version.json") !== -1 || url.pathname.indexOf("users.json") !== -1 || url.pathname.indexOf("exams_index.json") !== -1 || url.pathname.indexOf("notifications.json") !== -1 || url.pathname.indexOf("exam_stats.json") !== -1 || url.pathname.indexOf("/exams/") !== -1) {
+  if (url.searchParams.has("_t") || url.searchParams.has("_upd") || url.pathname.indexOf("version.json") !== -1 || url.pathname.indexOf("users.json") !== -1 || url.pathname.indexOf("exams_index.json") !== -1 || url.pathname.indexOf("notifications.json") !== -1 || url.pathname.indexOf("exam_stats.json") !== -1 || url.pathname.indexOf("/exams/") !== -1) {
     return;
   }
+  var isAppShell = (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html"));
+  var cacheKey = isAppShell ? "./index.html" : req;
   event.respondWith(
-    fetch(req, { cache: "no-cache" }).then(function(res) {
-      if (res && res.status === 200 && res.type === "basic") {
-        var copy = res.clone();
-        caches.open(CACHE_NAME).then(function(cache) { cache.put(req, copy).catch(function() {}); });
-      }
-      return res;
-    }).catch(function() {
-      return caches.match(req).then(function(cached) {
-        return cached || caches.match("./index.html");
+    caches.open(CACHE_NAME).then(function(cache) {
+      return cache.match(cacheKey).then(function(cached) {
+        var netFetch = fetch(isAppShell ? "./index.html" : req, { cache: "no-cache" }).then(function(res) {
+          if (res && res.status === 200 && res.type === "basic") {
+            cache.put(cacheKey, res.clone()).catch(function() {});
+          }
+          return res;
+        }).catch(function() { return cached; });
+        return cached || netFetch;
       });
     })
   );
