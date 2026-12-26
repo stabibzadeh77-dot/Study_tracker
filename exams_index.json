@@ -1,6 +1,6 @@
 {
   "schema": "4.5",
-  "updatedAt": 1798278605791,
+  "updatedAt": 1798281196036,
   "exams": [
     {
       "id": "exam_1798278080180_683",
@@ -52,7 +52,7 @@
       "active": true,
       "filePath": "exams/exam_1798278080180_683.json",
       "createdAt": 1798278080180,
-      "updatedAt": 1798278605791,
+      "updatedAt": 1798281196036,
       "reportGroupMode": "auto",
       "examKind": "topical",
       "showPublisherToUsers": false,
