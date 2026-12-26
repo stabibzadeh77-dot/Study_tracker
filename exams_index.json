@@ -1,7 +1,69 @@
 {
   "schema": "4.5",
-  "updatedAt": 1798185204939,
+  "updatedAt": 1798278080735,
   "exams": [
+    {
+      "id": "exam_1798278080180_683",
+      "title": "آزمون آمادگی کنکور تخصص دامپزشکی از دروس: رادیولوژی، داخلی دام کوچک، تولیدمثل و اورام پستان، کالبدگشایی",
+      "subtitle": "رادیولوژی: توراکس، ستون مهره، جمجمه | داخلی دام کوچک: بیماری‌های عفونی، کنژنکتیویت ایمنی، پلک سوم، سامانه اشکی، ملتحمه | تولیدمثل و اورام پستان: علل RB، ریسک فاکتورهای RB، مدیریت و درمان | کالبدگشایی: نگهداری نمونه",
+      "track": "surgery",
+      "dayMode": "specific_day",
+      "specificDay": 41,
+      "note": "",
+      "audienceMode": "all_track",
+      "allowedUsers": [],
+      "questionCount": 60,
+      "subjects": [
+        "رادیولوژی",
+        "داخلی دام کوچک",
+        "تولیدمثل و اورام پستان",
+        "کالبدگشایی"
+      ],
+      "subjectCounts": {
+        "رادیولوژی": 11,
+        "داخلی دام کوچک": 22,
+        "تولیدمثل و اورام پستان": 16,
+        "کالبدگشایی": 11
+      },
+      "subjectWeights": {
+        "رادیولوژی": 2,
+        "داخلی دام کوچک": 4,
+        "تولیدمثل و اورام پستان": 3,
+        "کالبدگشایی": 2
+      },
+      "schedule": {
+        "mode": "always_open",
+        "startAt": 1798263000000,
+        "endAt": 0,
+        "postExpiryMode": "never_expire",
+        "examMode": true,
+        "tarazPoolMode": "unified",
+        "reportAccessEndAt": 0
+      },
+      "settings": {
+        "durationMins": 60,
+        "negativeMarking": true,
+        "allowPause": true,
+        "allowRetake": true,
+        "showAnswerKeyAfter": true,
+        "autoImportErrorsAndBlitz": true,
+        "defaultViewMode": "single"
+      },
+      "active": true,
+      "filePath": "exams/exam_1798278080180_683.json",
+      "createdAt": 1798278080180,
+      "updatedAt": 1798278080735,
+      "reportGroupMode": "auto",
+      "examKind": "topical",
+      "showPublisherToUsers": false,
+      "publishedByDisplayName": "دکتر سروش طبیب‌زاده طهرانی (مدیریت)",
+      "publishedByTagLabel": "مدیریت",
+      "publishedByTagColor": "#1D4373",
+      "publishedByTagIcon": "🛡️",
+      "tarazPoolMode": "unified",
+      "reportAccessEndAt": 0,
+      "revokedReportUsers": []
+    },
     {
       "id": "exam_1798181079040_686",
       "title": "آزمون آمادگی کنکور تخصص دامپزشکی از دروس: جراحی دام بزرگ، کلینیکال پاتولوژی، داخلی دام کوچک، تولیدمثل و اورام پستان، جراحی دام کوچک، پاتولوژی اختصاصی",
