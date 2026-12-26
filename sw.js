@@ -1,5 +1,5 @@
-/* Service Worker — Dr. Tabibzadeh Veterinary Specialty Academy v7.4.4 (Instant Stale-While-Revalidate!) */
-const CACHE_NAME = "dr-tabibzadeh-academy-v7.4.4";
+/* Service Worker — Dr. Tabibzadeh Veterinary Specialty Academy v7.4.5 (Instant Stale-While-Revalidate!) */
+const CACHE_NAME = "dr-tabibzadeh-academy-v7.4.5";
 const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", function(event) {
