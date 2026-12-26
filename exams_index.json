@@ -1,6 +1,6 @@
 {
   "schema": "4.5",
-  "updatedAt": 1798278080735,
+  "updatedAt": 1798278605791,
   "exams": [
     {
       "id": "exam_1798278080180_683",
@@ -47,12 +47,12 @@
         "allowRetake": true,
         "showAnswerKeyAfter": true,
         "autoImportErrorsAndBlitz": true,
-        "defaultViewMode": "single"
+        "defaultViewMode": "list"
       },
       "active": true,
       "filePath": "exams/exam_1798278080180_683.json",
       "createdAt": 1798278080180,
-      "updatedAt": 1798278080735,
+      "updatedAt": 1798278605791,
       "reportGroupMode": "auto",
       "examKind": "topical",
       "showPublisherToUsers": false,
