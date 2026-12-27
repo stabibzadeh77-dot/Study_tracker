@@ -1,7 +1,115 @@
 {
   "schema": "4.5",
-  "updatedAt": 1798278080199,
+  "updatedAt": 1798360491951,
   "notifications": [
+    {
+      "id": "notif_exam_exam_1798360491880_933",
+      "examId": "exam_1798360491880_933",
+      "title": "📢 آزمون جدید: آزمون آمادگی کنکور تخصص دامپزشکی از دروس: کلینیکال پاتولوژی، داخلی دام کوچک، تولیدمثل و اورام پستان، جراحی دام بزرگ، جراحی دام کوچک، پاتولوژی اختصاصی، داخلی دام بزرگ، اصول جراحی، اصول هوشبری",
+      "body": "این آزمون از «یکشنبه ۶ دی ۱۴۰۵ ساعت ۰۹:۰۰» به‌صورت همیشگی در صفحه آزمون شما فعال است و حذف نمی‌شود. امکان آزمون مجدد برای این آزمون فعال است و با هر بار اتمام آزمون، تراز شما و همه کاربران آپدیت می‌شود.",
+      "track": "both",
+      "audienceMode": "all_track",
+      "targetUsers": [],
+      "startAt": 1798349400000,
+      "endAt": 0,
+      "postExpiryMode": "never_expire",
+      "createdAt": 1798360491951,
+      "type": "exam"
+    },
+    {
+      "id": "ntf_staff_1798301256617_284",
+      "type": "staff_message",
+      "title": "💬 مدیریت شما دکتر سروش طبیب‌زاده طهرانی (مدیریت) به شما پیام داده است.",
+      "body": "عشق",
+      "audienceMode": "specific",
+      "targetUsers": [
+        "s.alizadeh80"
+      ],
+      "track": "both",
+      "createdAt": 1798301256617,
+      "section": "teaching",
+      "staffRef": "drsoroush",
+      "senderDisplayName": "دکتر سروش طبیب‌زاده طهرانی (مدیریت)",
+      "senderTagColor": "#1d4373",
+      "senderTagLabel": "مدیریت",
+      "chatThreadKey": "drsoroush__s.alizadeh80",
+      "peerRef": "drsoroush",
+      "peerSideType": "mentor"
+    },
+    {
+      "id": "ntf_staff_1798296971802_157",
+      "type": "staff_message",
+      "title": "💬 پیام جدید از سوگل علی‌زاده",
+      "body": "فردا پاره ای تا صبح بیدارم من",
+      "audienceMode": "specific",
+      "targetUsers": [
+        "drsoroush"
+      ],
+      "track": "both",
+      "createdAt": 1798296971802,
+      "chatThreadKey": "drsoroush__s.alizadeh80",
+      "peerRef": "s.alizadeh80",
+      "peerSideType": "student",
+      "senderDisplayName": "سوگل علی‌زاده",
+      "senderTagLabel": "پشتیبان",
+      "senderTagColor": "#B87B1F"
+    },
+    {
+      "id": "ntf_staff_1798296939344_9068",
+      "type": "staff_message",
+      "title": "💬 پیام جدید از سوگل علی‌زاده",
+      "body": "الان شروع میکنم صبر کن",
+      "audienceMode": "specific",
+      "targetUsers": [
+        "drsoroush"
+      ],
+      "track": "both",
+      "createdAt": 1798296939344,
+      "chatThreadKey": "drsoroush__s.alizadeh80",
+      "peerRef": "s.alizadeh80",
+      "peerSideType": "student",
+      "senderDisplayName": "سوگل علی‌زاده",
+      "senderTagLabel": "پشتیبان",
+      "senderTagColor": "#B87B1F"
+    },
+    {
+      "id": "ntf_staff_1798296933714_1476",
+      "type": "staff_message",
+      "title": "💬 پیام جدید از سوگل علی‌زاده",
+      "body": "الان شروع میکنم صبر کن",
+      "audienceMode": "specific",
+      "targetUsers": [
+        "drsoroush"
+      ],
+      "track": "both",
+      "createdAt": 1798296933714,
+      "chatThreadKey": "drsoroush__s.alizadeh80",
+      "peerRef": "s.alizadeh80",
+      "peerSideType": "student",
+      "senderDisplayName": "سوگل علی‌زاده",
+      "senderTagLabel": "پشتیبان",
+      "senderTagColor": "#B87B1F"
+    },
+    {
+      "id": "ntf_staff_1798290527288_3256",
+      "type": "staff_message",
+      "title": "💬 مدیریت شما دکتر سروش طبیب‌زاده طهرانی (مدیریت) به شما پیام داده است.",
+      "body": "بلبل داداااااش",
+      "audienceMode": "specific",
+      "targetUsers": [
+        "s.alizadeh80"
+      ],
+      "track": "both",
+      "createdAt": 1798290527288,
+      "section": "counseling",
+      "staffRef": "drsoroush",
+      "senderDisplayName": "دکتر سروش طبیب‌زاده طهرانی (مدیریت)",
+      "senderTagColor": "#1d4373",
+      "senderTagLabel": "مدیریت",
+      "chatThreadKey": "drsoroush__s.alizadeh80",
+      "peerRef": "drsoroush",
+      "peerSideType": "mentor"
+    },
     {
       "id": "notif_exam_exam_1798278080180_683",
       "examId": "exam_1798278080180_683",
