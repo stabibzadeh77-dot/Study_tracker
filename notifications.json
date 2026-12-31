@@ -1,6 +1,6 @@
 {
   "schema": "4.5",
-  "updatedAt": 1798692476241,
+  "updatedAt": 1798694541397,
   "notifications": [
     {
       "id": "notif_exam_exam_1798692476191_622",
@@ -13,7 +13,7 @@
       "startAt": 1798691400000,
       "endAt": 0,
       "postExpiryMode": "never_expire",
-      "createdAt": 1798692476241,
+      "createdAt": 1798694541397,
       "type": "exam"
     },
     {
